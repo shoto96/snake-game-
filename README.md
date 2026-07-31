@@ -1,4 +1,4 @@
-# 🐍 Snake Pro — Edição Premium
+# 🐍 Snake
 
 Jogo da cobrinha moderno com visual neon, níveis, power-ups e efeitos avançados, totalmente rodando no navegador.
 
