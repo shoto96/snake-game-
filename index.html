@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Snake Pro 🐍</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <!-- Background particles -->
+    <div class="bg-particles" id="bgParticles"></div>
+
+    <!-- START SCREEN -->
+    <div class="screen start-screen" id="startScreen">
+        <div class="screen-content">
+            <div class="logo">
+                <div class="snake-icon">
+                    <div class="snake-head">🐍</div>
+                    <div class="snake-body-parts">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+                <h1>SNAKE<span class="highlight">PRO</span></h1>
+                <p class="subtitle">Edição Premium</p>
+            </div>
+
+            <div class="difficulty-selector">
+                <p class="selector-label"><i class="fas fa-gauge-high"></i> Dificuldade</p>
+                <div class="difficulty-options">
+                    <button class="diff-btn" data-diff="easy">Fácil</button>
+                    <button class="diff-btn active" data-diff="medium">Médio</button>
+                    <button class="diff-btn" data-diff="hard">Difícil</button>
+                    <button class="diff-btn" data-diff="insane">Insano</button>
+                </div>
+            </div>
+
+            <div class="mode-selector">
+                <p class="selector-label"><i class="fas fa-wall-brick"></i> Modo de Jogo</p>
+                <div class="mode-options">
+                    <button class="mode-btn active" data-mode="walls">
+                        <i class="fas fa-border-all"></i>
+                        <span>Com Paredes</span>
+                    </button>
+                    <button class="mode-btn" data-mode="nowalls">
+                        <i class="fas fa-expand"></i>
+                        <span>Sem Paredes</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="controls-info">
+                <p><i class="fas fa-keyboard"></i> WASD / Setas para mover</p>
+                <p><i class="fas fa-pause"></i> P para pausar</p>
+                <p><i class="fas fa-mobile-screen"></i> Deslize para mobile</p>
+            </div>
+
+            <button class="btn-primary btn-start" id="btnStart">
+                <i class="fas fa-play"></i> INICIAR JOGO
+            </button>
+        </div>
+    </div>
+
+    <!-- HUD -->
+    <div class="hud" id="hud" style="display:none;">
+        <div class="hud-left">
+            <div class="hud-item score-box">
+                <i class="fas fa-star"></i>
+                <div>
+                    <span class="hud-label">SCORE</span>
+                    <span class="hud-value" id="scoreValue">0</span>
+                </div>
+            </div>
+            <div class="hud-item highscore-box">
+                <i class="fas fa-trophy"></i>
+                <div>
+                    <span class="hud-label">RECORDE</span>
+                    <span class="hud-value" id="highScoreValue">0</span>
+                </div>
+            </div>
+        </div>
+        <div class="hud-center">
+            <div class="hud-item level-box">
+                <span class="level-badge" id="levelBadge">NÍVEL 1</span>
+            </div>
+        </div>
+        <div class="hud-right">
+            <div class="hud-item time-box">
+                <i class="fas fa-clock"></i>
+                <div>
+                    <span class="hud-label">TEMPO</span>
+                    <span class="hud-value" id="timeValue">00:00</span>
+                </div>
+            </div>
+            <button class="btn-pause" id="btnPause"><i class="fas fa-pause"></i></button>
+        </div>
+    </div>
+
+    <!-- GAME CONTAINER -->
+    <div class="game-wrapper" id="gameWrapper" style="display:none;">
+        <canvas id="gameCanvas" width="600" height="600"></canvas>
+        
+        <!-- Mobile controls -->
+        <div class="mobile-controls" id="mobileControls">
+            <button class="ctrl-btn ctrl-up" data-dir="up"><i class="fas fa-chevron-up"></i></button>
+            <div class="ctrl-middle">
+                <button class="ctrl-btn ctrl-left" data-dir="left"><i class="fas fa-chevron-left"></i></button>
+                <button class="ctrl-btn ctrl-center"><i class="fas fa-gamepad"></i></button>
+                <button class="ctrl-btn ctrl-right" data-dir="right"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <button class="ctrl-btn ctrl-down" data-dir="down"><i class="fas fa-chevron-down"></i></button>
+        </div>
+    </div>
+
+    <!-- PAUSE SCREEN -->
+    <div class="screen pause-screen" id="pauseScreen" style="display:none;">
+        <div class="screen-content">
+            <h2><i class="fas fa-pause-circle"></i> PAUSADO</h2>
+            <div class="pause-stats">
+                <p>Score: <span id="pauseScore">0</span></p>
+                <p>Nível: <span id="pauseLevel">1</span></p>
+            </div>
+            <button class="btn-primary" id="btnResume"><i class="fas fa-play"></i> Continuar</button>
+            <button class="btn-secondary" id="btnQuit"><i class="fas fa-door-open"></i> Sair</button>
+        </div>
+    </div>
+
+    <!-- GAME OVER SCREEN -->
+    <div class="screen gameover-screen" id="gameOverScreen" style="display:none;">
+        <div class="screen-content">
+            <div class="gameover-icon"><i class="fas fa-skull"></i></div>
+            <h2>GAME OVER</h2>
+            <div class="final-stats">
+                <div class="stat-row">
+                    <span class="stat-label">Score Final</span>
+                    <span class="stat-value" id="finalScore">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Recorde</span>
+                    <span class="stat-value" id="finalHighScore">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Nível Alcançado</span>
+                    <span class="stat-value" id="finalLevel">1</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Tempo de Jogo</span>
+                    <span class="stat-value" id="finalTime">00:00</span>
+                </div>
+                <div class="stat-row new-record" id="newRecordRow" style="display:none;">
+                    <span class="stat-label"><i class="fas fa-crown"></i> NOVO RECORDE!</span>
+                </div>
+            </div>
+            <button class="btn-primary" id="btnPlayAgain"><i class="fas fa-redo"></i> Jogar Novamente</button>
+            <button class="btn-secondary" id="btnMenu"><i class="fas fa-home"></i> Menu Principal</button>
+        </div>
+    </div>
+
+    <!-- Power-up indicator -->
+    <div class="powerup-indicator" id="powerupIndicator" style="display:none;">
+        <div class="powerup-icon" id="powerupIcon"></div>
+        <div class="powerup-bar"><div class="powerup-fill" id="powerupFill"></div></div>
+    </div>
+
+    <!-- Toast notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>
